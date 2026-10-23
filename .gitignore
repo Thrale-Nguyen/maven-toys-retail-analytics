@@ -9,6 +9,8 @@ __pycache__/
 *.qmd
 *.parquet
 data/raw/
+data/processed/
+*.pbix
 
 # Bỏ qua thư mục Đề bài và các tài liệu
 Đề bài/
