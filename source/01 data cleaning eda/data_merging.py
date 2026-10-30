@@ -4,9 +4,8 @@ Package: notebooks.01 data cleaning eda
 Môn học: Năng lực số (HK3 - 2026)
 Đề tài: Phân tích hiệu quả kinh doanh và ứng dụng Machine Learning trong dự báo nhu cầu bán hàng
         nhằm tối ưu tồn kho tại chuỗi bán lẻ Maven Toys
-Nhóm sinh viên thực hiện:
+Sinh viên thực hiện:
     - Nguyễn Đỗ Tuấn Tú    - MSSV: 2521001112
-    - Huỳnh Đức Phương Thảo - MSSV: 2521001097
 
 Mô tả: Hợp nhất dữ liệu chuỗi bán lẻ đồ chơi Maven Toys theo mô hình Star Schema:
        1. Nạp và tiền xử lý chuẩn hóa 3 bảng dữ liệu gốc: sales.csv (Fact), products.csv (Dim), stores.csv (Dim).
@@ -21,7 +20,6 @@ import sys
 from pathlib import Path
 from typing import Optional, Tuple, Union
 import pandas as pd
-import numpy as np
 
 # Đảm bảo console Windows in tiếng Việt chuẩn Unicode UTF-8
 if sys.platform.startswith("win"):
