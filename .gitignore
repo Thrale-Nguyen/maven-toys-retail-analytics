@@ -11,6 +11,8 @@ __pycache__/
 data/raw/
 data/processed/
 *.pbix
+*.png
+*.html
 
 # Bỏ qua thư mục Đề bài và các tài liệu
 Đề bài/

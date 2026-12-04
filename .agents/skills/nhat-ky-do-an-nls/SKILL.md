@@ -31,7 +31,7 @@ Tệp nhật ký mục tiêu duy nhất: `./nhật ký làm việc.md` (tại th
 ## 2. Nguyên Tắc Cốt Lõi (Core Principles)
 
 1. **Vị trí và tên tệp (Scope & File Path):**
-   - Bắt buộc là `./nhật ký làm việc.md` tại thư mục gốc của đồ án (`D:/University/Chương trình đào tạo/Năm 2026/HK3 - 2026/Năng lực số/Đồ án NDTT/nhật ký làm việc.md`).
+   - Bắt buộc là `./nhật ký làm việc.md` tại thư mục gốc của đồ án (`d:\University\Chương trình đào tạo\Năm 2026\HK3 - 2026\Năng lực số\Đồ án Năng lực số\nhật ký làm việc.md`).
    - **Tuyệt đối không ghi lẫn** sang các thư mục đồ án khác hoặc tệp nhật ký của môn học khác.
 
 2. **Thứ tự thời gian đảo ngược (Reverse Chronological Order):**
@@ -58,7 +58,10 @@ Tệp nhật ký mục tiêu duy nhất: `./nhật ký làm việc.md` (tại th
 
 ---
 
-## 3. Quy Trình Thực Thi (Execution Workflow)
+## 3. Quy Trình Thực Thi Tự Động & Liên Tục (Continuous Auto-Logging)
+
+> [!IMPORTANT]
+> **Nguyên tắc sống còn:** KHÔNG bao giờ chờ người dùng nhắc "lưu nhật ký" hay chờ đến "cuối phiên" mới ghi. Nếu hết quota giữa chừng hoặc người dùng kết thúc chat đột ngột, mọi dữ liệu chưa ghi sẽ bị mất. Do đó, AI phải ghi nhận **liên tục theo từng lượt (incremental)** ngay trong chính lượt hoàn thành công việc.
 
 ### A. Khôi Phục Ngữ Cảnh Đầu Phiên (Session Startup)
 
@@ -67,11 +70,19 @@ Tệp nhật ký mục tiêu duy nhất: `./nhật ký làm việc.md` (tại th
 3. Tóm tắt ngắn gọn và chủ động cho người dùng:
    > *"✅ Đã khôi phục ngữ cảnh Đồ án Năng lực số (Maven Toys Analytics). Phiên trước ([YYYY-MM-DD HH:MM]) đã hoàn thành: [Tóm tắt công việc/kết quả Excel, Power BI hoặc ML]. Quyết định kỹ thuật/Thử nghiệm gần nhất: [Tóm tắt]. Bước tiếp theo dự kiến: [Đầu việc tiếp theo]. Sẵn sàng bắt đầu!"*
 
-### B. Ghi Nhận Cuối Phiên / Hoàn Tất Tác Vụ (Session Wrap-up)
+### B. Cơ Chế Ghi Nhận Liên Tục (Zero-Prompt Live Session)
 
-1. Xác định thời gian thực hiện (`YYYY-MM-DD HH:MM`) và môi trường thực thi (`Windows (PowerShell)`).
-2. Tổng hợp nội dung phiên theo đúng mẫu cấu trúc chuẩn Mục 4 tích hợp P-D-M-V.
-3. Chèn khối nhật ký mới vào ngay bên dưới đường phân cách ngang `---` đầu tiên của `./nhật ký làm việc.md`.
+Áp dụng mô hình **1 Phiên Hội Thoại = 1 Khối Nhật Ký Sống (Live Session Block)**:
+
+1. **Điều kiện kích hoạt tự động (Bắt buộc ghi ngay trong cùng lượt, KHÔNG cần hỏi ý kiến):**
+   - Tạo mới, chỉnh sửa hoặc biên dịch tệp bất kỳ (`.py`, `.qmd`, `.html`, `.docx`, `.xlsx`, `.pbix`, `.md`).
+   - Chốt kế hoạch, thiết kế kiến trúc (Data Model, DAX, thuật toán ML) hoặc trích xuất số liệu phân tích mới.
+   - Hoàn thiện một tiểu mục báo cáo (Tình huống, Mục tiêu, Giải quyết, Kết quả, Nhận xét).
+   - *Ngoại lệ:* Các lượt chỉ hỏi đáp làm rõ ngắn, chưa tạo tệp hay chốt quyết định nào thì không cần cập nhật để tránh nhiễu.
+2. **Cách cập nhật theo tiến trình (tránh tạo hàng chục khối vụn):**
+   - **Ở lượt hoàn thành đầu tiên của phiên hội thoại hiện tại:** Chèn một khối nhật ký mới ngay dưới đường phân cách `---` đầu tiên của `./nhật ký làm việc.md` theo mẫu Mục 4, ghi thời gian bắt đầu và tiêu đề phiên.
+   - **Ở các lượt tiếp theo trong cùng phiên hội thoại:** Cập nhật nối thêm (edit/append) trực tiếp vào **khối nhật ký trên cùng của phiên hiện tại**: cập nhật mốc thời gian mới nhất ở tiêu đề (dạng `## [YYYY-MM-DD HH:MM -> HH:MM] - ...`), bổ sung đầu việc vừa xong vào `Nội dung đã hoàn thành`, bổ sung prompt/quyết định mới vào `Tương tác Prompt & Quyết định kỹ thuật`, và làm mới `Tồn đọng & Bước tiếp theo`.
+3. **Thông báo xác nhận ngắn:** Cuối câu trả lời của lượt có ghi nhật ký, thêm một dòng ngắn: `📝 Đã tự động cập nhật tiến trình vào nhật ký làm việc.md.` để người dùng nắm được trạng thái đã lưu.
 
 ---
 
